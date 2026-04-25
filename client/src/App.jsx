@@ -3,6 +3,8 @@ import SpeechRecorder from './components/SpeechRecorder';
 import FeedbackDisplay from './components/FeedbackDisplay';
 import './App.css';
 
+const BACKEND_URL = 'https://vocab-1-0xel.onrender.com';
+
 function App() {
   const [transcription, setTranscription] = useState('');
   const [feedback, setFeedback] = useState(null);
@@ -22,7 +24,7 @@ function App() {
     setFeedback(null);
 
     try {
-      const response = await fetch('/analyze', {
+      const response = await fetch(`${BACKEND_URL}/analyze`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

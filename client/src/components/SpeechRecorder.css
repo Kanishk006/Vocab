@@ -1,0 +1,339 @@
+.speech-recorder {
+  width: 100%;
+}
+
+.speech-recorder.error {
+  background: #fef2f2;
+  border: 2px solid #fecaca;
+  color: #991b1b;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.speech-recorder.error p {
+  margin: 5px 0;
+}
+
+.recorder-card {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  border: 1px solid #dcfce7;
+}
+
+.recorder-card.listening {
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.2);
+  border: 2px solid rgba(34, 197, 94, 0.3);
+}
+
+.recorder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.microphone-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.mic-button {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: none;
+  background: #22c55e;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+.mic-button:hover:not(.disabled) {
+  transform: scale(1.05);
+  background: #16a34a;
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+}
+
+.mic-button:active:not(.disabled) {
+  transform: scale(0.98);
+}
+
+.mic-button.active {
+  animation: pulse-glow 1.5s ease-in-out infinite;
+  background: #dc2626;
+  box-shadow: 0 0 30px rgba(220, 38, 38, 0.5);
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(220, 38, 38, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+  }
+}
+
+.mic-button.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mic-icon {
+  position: relative;
+  z-index: 2;
+}
+
+.pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(34, 197, 94, 0.5);
+  animation: pulse-ring 1.5s ease-in-out infinite;
+  box-sizing: border-box;
+}
+
+.mic-button.active .pulse {
+  border-color: rgba(220, 38, 38, 0.5);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.status-text {
+  font-size: 0.95em;
+  color: #22c55e;
+  font-weight: 600;
+  margin: 0;
+}
+
+.transcript-preview {
+  width: 100%;
+  padding: 15px;
+  background: #f0fdf4;
+  border-radius: 8px;
+  border-left: 4px solid #22c55e;
+}
+
+.preview-label {
+  font-size: 0.85em;
+  color: #65a30d;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.preview-text {
+  font-size: 1em;
+  color: #333;
+  margin: 0;
+  min-height: 20px;
+  line-height: 1.5;
+}
+
+.recorder-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding-top: 15px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.btn-primary,
+.btn-secondary {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95em;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: #22c55e;
+  color: white;
+}
+
+.btn-primary:hover:not(.disabled) {
+  background: #16a34a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: white;
+  color: #22c55e;
+  border: 2px solid #22c55e;
+}
+
+.btn-secondary:hover:not(.disabled) {
+  background: #f0fdf4;
+}
+
+@media (max-width: 768px) {
+  .recorder-card {
+    padding: 20px;
+  }
+
+  .mic-button {
+    width: 80px;
+    height: 80px;
+    font-size: 32px;
+  }
+}
+
+.mic-button.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mic-icon {
+  position: relative;
+  z-index: 2;
+}
+
+.pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(102, 126, 234, 0.5);
+  animation: pulse-ring 1.5s ease-in-out infinite;
+  box-sizing: border-box;
+}
+
+.mic-button.active .pulse {
+  border-color: rgba(255, 107, 107, 0.5);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.status-text {
+  font-size: 0.95em;
+  color: #667eea;
+  font-weight: 600;
+  margin: 0;
+}
+
+.transcript-preview {
+  width: 100%;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+.preview-label {
+  font-size: 0.85em;
+  color: #999;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.preview-text {
+  font-size: 1em;
+  color: #333;
+  margin: 0;
+  min-height: 20px;
+  line-height: 1.5;
+}
+
+.recorder-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.btn-primary,
+.btn-secondary {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95em;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.btn-primary:hover:not(.disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+}
+
+.btn-secondary:hover:not(.disabled) {
+  background: #f8f9fa;
+}
+
+@media (max-width: 768px) {
+  .recorder-card {
+    padding: 20px;
+  }
+
+  .mic-button {
+    width: 80px;
+    height: 80px;
+    font-size: 32px;
+  }
+}
